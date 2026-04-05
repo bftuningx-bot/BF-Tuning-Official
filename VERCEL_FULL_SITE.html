@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BF TUNING - ECU Remapping Donegal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&amp;display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #09090b; color: #f4f4f5; margin: 0; scroll-behavior: smooth; }
+        .page { display: none; min-height: 100vh; }
+        .page.active { display: block; animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        #map { height: 400px; width: 100%; border-radius: 1.5rem; z-index: 1; border: 1px solid #27272a; }
+        .neon-glow { box-shadow: 0 0 25px rgba(163, 230, 53, 0.3); }
+        .nav-link { cursor: pointer; transition: all 0.3s; position: relative; font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #d4d4d8; }
+        .nav-link:hover { color: #a3e635; }
+        .nav-link.active { color: #a3e635; }
+        .btn-primary { background-color: #a3e635; color: #000; padding: 1rem 2rem; border-radius: 0.5rem; font-weight: 900; text-transform: uppercase; font-style: italic; letter-spacing: 0.05em; transition: all 0.3s; display: inline-flex; align-items: center; gap: 0.5rem; }
+        .btn-primary:hover { background-color: #bef264; transform: scale(1.02); box-shadow: 0 0 20px rgba(163, 230, 53, 0.4); }
+        .card { background-color: rgba(24, 24, 27, 0.5); border: 1px solid #27272a; border-radius: 1rem; padding: 2rem; transition: all 0.3s; }
+        .card:hover { border-color: rgba(163, 230, 53, 0.3); transform: translateY(-4px); }
+        .selection-lime::selection { background-color: rgba(163, 230, 53, 0.3); }
+    </style>
+</head>
+<body class="selection-lime overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-zinc-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-3 cursor-pointer group" onclick="showPage(&#39;home&#39;)">
+                    <div class="flex flex-col -space-y-1.5 cursor-pointer" onclick="showPage(&#39;home&#39;)">
+                        <div class="flex items-center font-black italic tracking-tighter text-2xl md:text-3xl leading-none">
+                            <span class="text-lime-400">BF</span>
+                            <span class="text-white ml-1">TUNING</span>
+                        </div>
+                        <div class="text-[8px] md:text-[10px] text-zinc-500 font-bold tracking-[0.35em] uppercase pl-1">
+                            Performance Remapping
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center gap-8">
+                    <span onclick="showPage(&#39;home&#39;)" class="nav-link" data-page="home">Home</span>
+                    <span onclick="showPage(&#39;services&#39;)" class="nav-link" data-page="services">Services</span>
+                    <span onclick="showPage(&#39;advanced&#39;)" class="nav-link" data-page="advanced">Advanced</span>
+                    <span onclick="showPage(&#39;about&#39;)" class="nav-link" data-page="about">About</span>
+                    <button onclick="showPage(&#39;contact&#39;)" class="bg-lime-500 text-black px-6 py-2 rounded font-bold uppercase italic text-sm hover:bg-lime-400 transition-all">Book Now</button>
+                </div>
+
+                <button class="md:hidden text-zinc-400 hover:text-white" onclick="toggleMobileMenu()">
+                    <i data-lucide="menu" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-zinc-900 border-b border-zinc-800 px-6 py-8 space-y-6">
+            <span onclick="showPage(&#39;home&#39;); toggleMobileMenu()" class="block text-xl font-bold uppercase italic nav-link" data-page="home">Home</span>
+            <span onclick="showPage(&#39;services&#39;); toggleMobileMenu()" class="block text-xl font-bold uppercase italic nav-link" data-page="services">Services</span>
+            <span onclick="showPage(&#39;advanced&#39;); toggleMobileMenu()" class="block text-xl font-bold uppercase italic nav-link" data-page="advanced">Advanced</span>
+            <span onclick="showPage(&#39;about&#39;); toggleMobileMenu()" class="block text-xl font-bold uppercase italic nav-link" data-page="about">About</span>
+            <span onclick="showPage(&#39;contact&#39;); toggleMobileMenu()" class="block text-xl font-bold uppercase italic text-lime-400">Contact</span>
+        </div>
+    </nav>
+
+    <main>
+        
+        <!-- HOME PAGE -->
+        <section id="home" class="page active pt-20">
+            <div class="relative min-h-[90vh] flex items-center px-6 overflow-hidden">
+                <div class="absolute inset-0 z-0">
+                    <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&amp;fit=crop&amp;q=80&amp;w=1920" class="w-full h-full object-cover opacity-30 grayscale" alt="Performance Car">
+                    <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/50 to-transparent"></div>
+                </div>
+
+                <div class="relative z-10 max-w-7xl mx-auto w-full py-24">
+                    <div class="max-w-3xl">
+                        <span class="inline-block px-4 py-1 mb-6 text-xs font-black tracking-[0.3em] uppercase bg-lime-500 text-black italic">
+                            ECU Remapping in Donegal
+                        </span>
+                        <h1 class="text-6xl md:text-8xl font-black tracking-tighter italic uppercase leading-[0.85] text-white mb-8">
+                            Enhance Your <br/>
+                            <span class="text-lime-400">Performance</span>
+                        </h1>
+                        <p class="text-xl text-zinc-300 mb-10 leading-relaxed max-w-xl">
+                            BF TUNING provides professional ECU remapping, specialising in Stage 1, Stage 2, DSG tuning, and vehicle diagnostics.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button onclick="showPage(&#39;contact&#39;)" class="btn-primary">
+                                Get Started <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                            </button>
+                            <button onclick="showPage(&#39;services&#39;)" class="px-10 py-5 bg-zinc-800 hover:bg-zinc-700 text-white font-black italic uppercase tracking-widest transition-all rounded">
+                                Our Services
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Home Features -->
+            <section class="py-24 bg-zinc-950 border-y border-zinc-900">
+                <div class="max-w-7xl mx-auto px-6">
+                    <div class="grid md:grid-cols-3 gap-12">
+                        <div class="card">
+                            <i data-lucide="zap" class="w-8 h-8 text-lime-400 mb-6"></i>
+                            <h3 class="text-xl font-black italic uppercase text-white mb-4">Increased Power</h3>
+                            <p class="text-zinc-400 leading-relaxed">Unlock hidden BHP and torque for a more responsive driving experience.</p>
+                        </div>
+                        <div class="card">
+                            <i data-lucide="gauge" class="w-8 h-8 text-lime-400 mb-6"></i>
+                            <h3 class="text-xl font-black italic uppercase text-white mb-4">Better Efficiency</h3>
+                            <p class="text-zinc-400 leading-relaxed">Optimized fuel maps can lead to improved MPG on diesel engines.</p>
+                        </div>
+                        <div class="card">
+                            <i data-lucide="shield-check" class="w-8 h-8 text-lime-400 mb-6"></i>
+                            <h3 class="text-xl font-black italic uppercase text-white mb-4">Safe & Reliable</h3>
+                            <p class="text-zinc-400 leading-relaxed">We tune within safe mechanical limits to ensure long-term engine health.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Vehicle Stats Widget -->
+            <div class="py-24 max-w-4xl mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h3 class="text-2xl md:text-4xl font-black italic uppercase tracking-tighter text-white mb-4">
+                        Vehicle <span class="text-lime-400">Stats</span> & Calculator
+                    </h3>
+                    <p class="text-zinc-400">
+                        Check the potential gains for your specific vehicle using our professional remapping database.
+                    </p>
+                </div>
+                <div class="bg-zinc-900/50 border border-zinc-800 rounded-3xl p-4 md:p-8 min-h-[600px] flex items-center justify-center">
+                    <script src="https://portal.bensky.co.uk/w.php?id=1825&js=1&color=a6ff00&buttontext=050505&differencecolor=7ff91a"></script>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES PAGE -->
+        <section id="services" class="page pt-32 pb-24">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-20">
+                    <h2 class="text-4xl md:text-6xl font-black italic uppercase tracking-tighter text-white mb-6">
+                        Our <span class="text-lime-400">Services</span>
+                    </h2>
+                    <div class="w-24 h-1.5 bg-lime-500 mx-auto rounded-full"></div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Service 1 -->
+                    <div class="p-10 bg-zinc-900 border border-zinc-800 rounded-2xl hover:border-lime-400/30 transition-all group">
+                        <div class="flex flex-col md:flex-row gap-8">
+                            <div class="flex-shrink-0 p-4 bg-zinc-800 rounded-xl h-fit group-hover:bg-lime-400/10 transition-colors">
+                                <i data-lucide="zap" class="w-10 h-10 text-lime-400"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-black italic uppercase text-white mb-4">Stage 1 Remap</h3>
+                                <p class="text-zinc-400 leading-relaxed mb-8">Designed for a standard vehicle with no hardware modifications. Increases power and torque while improving fuel economy.</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div class="flex items-center gap-2 text-sm font-bold uppercase italic text-zinc-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-lime-400"></i>Increased BHP</div>
+                                    <div class="flex items-center gap-2 text-sm font-bold uppercase italic text-zinc-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-lime-400"></i>Improved Torque</div>
+                                    <div class="flex items-center gap-2 text-sm font-bold uppercase italic text-zinc-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-lime-400"></i>Better Throttle Response</div>
+                                    <div class="flex items-center gap-2 text-sm font-bold uppercase italic text-zinc-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-lime-400"></i>Improved Fuel Economy</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Service 2 -->
+                    <div class="p-10 bg-zinc-900 border border-zinc-800 rounded-2xl hover:border-lime-400/30 transition-all group">
+                        <div class="flex flex-col md:flex-row gap-8">
+                            <div class="flex-shrink-0 p-4 bg-zinc-800 rounded-xl h-fit group-hover:bg-lime-400/10 transition-colors">
+                                <i data-lucide="gauge" class="w-10 h-10 text-red-500"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-black italic uppercase text-white mb-4">Stage 2 Tuning</h3>
+                                <p class="text-zinc-400 leading-relaxed mb-8">Requires hardware upgrades (intake, exhaust, intercooler). Optimized software to make the most of your modifications.</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div class="flex items-center gap-2 text-sm font-bold uppercase italic text-zinc-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-lime-400"></i>Maximum Safe Power</div>
+                                    <div class="flex items-center gap-2 text-sm font-bold uppercase italic text-zinc-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-lime-400"></i>Custom Calibration</div>
+                                    <div class="flex items-center gap-2 text-sm font-bold uppercase italic text-zinc-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-lime-400"></i>Hardware Integration</div>
+                                    <div class="flex items-center gap-2 text-sm font-bold uppercase italic text-zinc-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-lime-400"></i>Enhanced Sound</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Service 3 -->
+                    <div class="p-10 bg-zinc-900 border border-zinc-800 rounded-2xl hover:border-lime-400/30 transition-all group">
+                        <div class="flex flex-col md:flex-row gap-8">
+                            <div class="flex-shrink-0 p-4 bg-zinc-800 rounded-xl h-fit group-hover:bg-lime-400/10 transition-colors">
+                                <i data-lucide="settings-2" class="w-10 h-10 text-purple-500"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-black italic uppercase text-white mb-4">DSG Tuning</h3>
+                                <p class="text-zinc-400 leading-relaxed mb-8">Optimized gearbox software for faster shifts, improved torque limits, and better launch control.</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div class="flex items-center gap-2 text-sm font-bold uppercase italic text-zinc-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-lime-400"></i>Faster Shift Times</div>
+                                    <div class="flex items-center gap-2 text-sm font-bold uppercase italic text-zinc-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-lime-400"></i>Increased Torque Limits</div>
+                                    <div class="flex items-center gap-2 text-sm font-bold uppercase italic text-zinc-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-lime-400"></i>Improved Launch Control</div>
+                                    <div class="flex items-center gap-2 text-sm font-bold uppercase italic text-zinc-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-lime-400"></i>Optimized Shift Points</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Service 4 -->
+                    <div class="p-10 bg-zinc-900 border border-zinc-800 rounded-2xl hover:border-lime-400/30 transition-all group">
+                        <div class="flex flex-col md:flex-row gap-8">
+                            <div class="flex-shrink-0 p-4 bg-zinc-800 rounded-xl h-fit group-hover:bg-lime-400/10 transition-colors">
+                                <i data-lucide="leaf" class="w-10 h-10 text-lime-400"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-black italic uppercase text-white mb-4">Eco Remap</h3>
+                                <p class="text-zinc-400 leading-relaxed mb-8">Specifically designed to improve fuel economy and reduce emissions. Ideal for high-mileage drivers and fleet vehicles.</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div class="flex items-center gap-2 text-sm font-bold uppercase italic text-zinc-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-lime-400"></i>Maximum Fuel Savings</div>
+                                    <div class="flex items-center gap-2 text-sm font-bold uppercase italic text-zinc-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-lime-400"></i>Reduced Carbon Footprint</div>
+                                    <div class="flex items-center gap-2 text-sm font-bold uppercase italic text-zinc-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-lime-400"></i>Smoother Power Delivery</div>
+                                    <div class="flex items-center gap-2 text-sm font-bold uppercase italic text-zinc-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-lime-400"></i>Lower Running Costs</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Service 5 -->
+                    <div class="p-10 bg-zinc-900 border border-zinc-800 rounded-2xl hover:border-lime-400/30 transition-all group md:col-span-2">
+                        <div class="flex flex-col md:flex-row gap-8">
+                            <div class="flex-shrink-0 p-4 bg-zinc-800 rounded-xl h-fit group-hover:bg-lime-400/10 transition-colors">
+                                <i data-lucide="cpu" class="w-10 h-10 text-cyan-500"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-black italic uppercase text-white mb-4">Diagnostics</h3>
+                                <p class="text-zinc-400 leading-relaxed mb-8">Professional vehicle diagnostics to identify engine faults, clear codes, and log live data.</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div class="flex items-center gap-2 text-sm font-bold uppercase italic text-zinc-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-lime-400"></i>Fault Code Reading</div>
+                                    <div class="flex items-center gap-2 text-sm font-bold uppercase italic text-zinc-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-lime-400"></i>Live Data Logging</div>
+                                    <div class="flex items-center gap-2 text-sm font-bold uppercase italic text-zinc-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-lime-400"></i>Health Checks</div>
+                                    <div class="flex items-center gap-2 text-sm font-bold uppercase italic text-zinc-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-lime-400"></i>Component Testing</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADVANCED PAGE -->
+        <section id="advanced" class="page pt-32 pb-24">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-20">
+                    <h2 class="text-4xl md:text-6xl font-black italic uppercase tracking-tighter text-white mb-6">
+                        Advanced <span class="text-lime-400">Options</span>
+                    </h2>
+                    <p class="text-zinc-400 max-w-2xl mx-auto text-lg">
+                        Specialised ECU software options to further customise your vehicle's performance and functionality.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="p-8 bg-zinc-900 border border-zinc-800 rounded-xl">
+                        <div class="w-12 h-12 bg-zinc-800 rounded flex items-center justify-center mb-6"><i data-lucide="activity" class="w-6 h-6 text-lime-400"></i></div>
+                        <h3 class="text-xl font-black italic uppercase text-white mb-6">Performance Features</h3>
+                        <ul class="space-y-4">
+                            <li class="text-zinc-400 text-sm flex items-center gap-2"><div class="w-1.5 h-1.5 bg-lime-500 rounded-full"></div>Launch Control</li>
+                            <li class="text-zinc-400 text-sm flex items-center gap-2"><div class="w-1.5 h-1.5 bg-lime-500 rounded-full"></div>Hardcut Limiter</li>
+                            <li class="text-zinc-400 text-sm flex items-center gap-2"><div class="w-1.5 h-1.5 bg-lime-500 rounded-full"></div>Pop & Bang Maps</li>
+                            <li class="text-zinc-400 text-sm flex items-center gap-2"><div class="w-1.5 h-1.5 bg-lime-500 rounded-full"></div>Anti-Lag</li>
+                        </ul>
+                    </div>
+                    <div class="p-8 bg-zinc-900 border border-zinc-800 rounded-xl">
+                        <div class="w-12 h-12 bg-zinc-800 rounded flex items-center justify-center mb-6"><i data-lucide="settings" class="w-6 h-6 text-lime-400"></i></div>
+                        <h3 class="text-xl font-black italic uppercase text-white mb-6">Gearbox</h3>
+                        <ul class="space-y-4">
+                            <li class="text-zinc-400 text-sm flex items-center gap-2"><div class="w-1.5 h-1.5 bg-lime-500 rounded-full"></div>DSG Tuning</li>
+                            <li class="text-zinc-400 text-sm flex items-center gap-2"><div class="w-1.5 h-1.5 bg-lime-500 rounded-full"></div>ZF8 Tuning</li>
+                            <li class="text-zinc-400 text-sm flex items-center gap-2"><div class="w-1.5 h-1.5 bg-lime-500 rounded-full"></div>Torque Limit Removal</li>
+                            <li class="text-zinc-400 text-sm flex items-center gap-2"><div class="w-1.5 h-1.5 bg-lime-500 rounded-full"></div>Faster Shift Speeds</li>
+                        </ul>
+                    </div>
+                    <div class="p-8 bg-zinc-900 border border-zinc-800 rounded-xl">
+                        <div class="w-12 h-12 bg-zinc-800 rounded flex items-center justify-center mb-6"><i data-lucide="wind" class="w-6 h-6 text-lime-400"></i></div>
+                        <h3 class="text-xl font-black italic uppercase text-white mb-6">Emissions</h3>
+                        <ul class="space-y-4">
+                            <li class="text-zinc-400 text-sm flex items-center gap-2"><div class="w-1.5 h-1.5 bg-lime-500 rounded-full"></div>DPF Solutions</li>
+                            <li class="text-zinc-400 text-sm flex items-center gap-2"><div class="w-1.5 h-1.5 bg-lime-500 rounded-full"></div>EGR Solutions</li>
+                            <li class="text-zinc-400 text-sm flex items-center gap-2"><div class="w-1.5 h-1.5 bg-lime-500 rounded-full"></div>AdBlue Solutions</li>
+                            <li class="text-zinc-400 text-sm flex items-center gap-2"><div class="w-1.5 h-1.5 bg-lime-500 rounded-full"></div>O2/Lambda Delete</li>
+                        </ul>
+                    </div>
+                    <div class="p-8 bg-zinc-900 border border-zinc-800 rounded-xl">
+                        <div class="w-12 h-12 bg-zinc-800 rounded flex items-center justify-center mb-6"><i data-lucide="wrench" class="w-6 h-6 text-lime-400"></i></div>
+                        <h3 class="text-xl font-black italic uppercase text-white mb-6">System Mods</h3>
+                        <ul class="space-y-4">
+                            <li class="text-zinc-400 text-sm flex items-center gap-2"><div class="w-1.5 h-1.5 bg-lime-500 rounded-full"></div>Speed Limiter Removal</li>
+                            <li class="text-zinc-400 text-sm flex items-center gap-2"><div class="w-1.5 h-1.5 bg-lime-500 rounded-full"></div>Start/Stop Disable</li>
+                            <li class="text-zinc-400 text-sm flex items-center gap-2"><div class="w-1.5 h-1.5 bg-lime-500 rounded-full"></div>Fault Code Delete</li>
+                            <li class="text-zinc-400 text-sm flex items-center gap-2"><div class="w-1.5 h-1.5 bg-lime-500 rounded-full"></div>Swirl Flap Delete</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-20 p-12 bg-lime-500 rounded-3xl text-center">
+                    <h3 class="text-3xl font-black italic uppercase text-black mb-4">Specialised ECU Tuning</h3>
+                    <p class="text-zinc-900 max-w-2xl mx-auto mb-8 font-medium">Looking for something specific? We offer custom solutions for unique requirements. Contact us to discuss your project.</p>
+                    <button onclick="showPage(&#39;contact&#39;)" class="px-8 py-4 bg-black text-lime-400 font-black italic uppercase tracking-widest hover:bg-zinc-900 transition-all rounded">Enquire Now</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT PAGE -->
+        <section id="about" class="page pt-32 pb-24">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid lg:grid-cols-2 gap-16 items-center mb-24">
+                    <div>
+                        <h2 class="text-4xl md:text-6xl font-black italic uppercase tracking-tighter text-white mb-8">
+                            About <span class="text-lime-400">BF TUNING</span>
+                        </h2>
+                        <p class="text-xl text-zinc-400 leading-relaxed mb-6">BF TUNING is a workshop-based ECU remapping and performance tuning business located in Lifford, Donegal.</p>
+                        <p class="text-zinc-400 leading-relaxed mb-8">We specialise in safe, reliable ECU tuning for petrol and diesel vehicles, focusing on real-world performance, drivability, and long-term reliability. Every vehicle we work on is tuned individually at our Lifford-based workshop using professional equipment and proven methods.</p>
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3 text-white font-bold uppercase italic text-sm"><i data-lucide="check-circle-2" class="w-5 h-5 text-lime-400"></i>Individually tuned at our workshop</div>
+                            <div class="flex items-center gap-3 text-white font-bold uppercase italic text-sm"><i data-lucide="check-circle-2" class="w-5 h-5 text-lime-400"></i>Professional equipment & proven methods</div>
+                            <div class="flex items-center gap-3 text-white font-bold uppercase italic text-sm"><i data-lucide="check-circle-2" class="w-5 h-5 text-lime-400"></i>Full health checks before tuning</div>
+                            <div class="flex items-center gap-3 text-white font-bold uppercase italic text-sm"><i data-lucide="check-circle-2" class="w-5 h-5 text-lime-400"></i>Focus on quality & consistency</div>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <div class="bg-zinc-900/50 border border-zinc-800 rounded-3xl p-8 md:p-12 md:pb-24 backdrop-blur-sm">
+                            <h3 class="text-2xl font-black italic uppercase text-white mb-8 flex items-center gap-3">
+                                <i data-lucide="wrench" class="w-6 h-6 text-lime-400"></i>
+                                Our Tuning Process
+                            </h3>
+                            
+                            <div class="space-y-8">
+                                <div class="flex gap-6 group">
+                                    <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-zinc-800 border border-zinc-700 flex items-center justify-center text-lime-400 font-black italic group-hover:bg-lime-500 group-hover:text-black transition-colors">01</div>
+                                    <div>
+                                        <h4 class="text-white font-bold uppercase italic text-sm mb-1">Full Health Check</h4>
+                                        <p class="text-zinc-500 text-xs leading-relaxed">Complete diagnostic scan to ensure engine health before any tuning.</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-6 group">
+                                    <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-zinc-800 border border-zinc-700 flex items-center justify-center text-lime-400 font-black italic group-hover:bg-lime-500 group-hover:text-black transition-colors">02</div>
+                                    <div>
+                                        <h4 class="text-white font-bold uppercase italic text-sm mb-1">ECU Data Read</h4>
+                                        <p class="text-zinc-500 text-xs leading-relaxed">We extract the original software safely using professional tools.</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-6 group">
+                                    <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-zinc-800 border border-zinc-700 flex items-center justify-center text-lime-400 font-black italic group-hover:bg-lime-500 group-hover:text-black transition-colors">03</div>
+                                    <div>
+                                        <h4 class="text-white font-bold uppercase italic text-sm mb-1">Custom Calibration</h4>
+                                        <p class="text-zinc-500 text-xs leading-relaxed">Software is modified individually for your specific vehicle and needs.</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-6 group">
+                                    <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-zinc-800 border border-zinc-700 flex items-center justify-center text-lime-400 font-black italic group-hover:bg-lime-500 group-hover:text-black transition-colors">04</div>
+                                    <div>
+                                        <h4 class="text-white font-bold uppercase italic text-sm mb-1">ECU Data Write</h4>
+                                        <p class="text-zinc-500 text-xs leading-relaxed">The new performance software is written back to the vehicle's ECU.</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-6 group">
+                                    <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-zinc-800 border border-zinc-700 flex items-center justify-center text-lime-400 font-black italic group-hover:bg-lime-500 group-hover:text-black transition-colors">05</div>
+                                    <div>
+                                        <h4 class="text-white font-bold uppercase italic text-sm mb-1">Final Logging</h4>
+                                        <p class="text-zinc-500 text-xs leading-relaxed">Road testing and data logging to verify perfect performance.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="absolute -bottom-6 -right-6 p-8 bg-lime-500 rounded-2xl shadow-2xl hidden md:block">
+                            <div class="text-4xl font-black italic uppercase text-black">Lifford</div>
+                            <div class="text-xs font-bold uppercase tracking-widest text-zinc-900">Based Workshop</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="p-10 bg-zinc-900 border border-zinc-800 rounded-2xl">
+                        <i data-lucide="wrench" class="w-8 h-8 text-lime-400 mb-6"></i>
+                        <h3 class="text-2xl font-black italic uppercase text-white mb-4">Our Approach</h3>
+                        <p class="text-zinc-400 leading-relaxed">We believe performance tuning should be done properly — not rushed, and not pushed beyond safe limits.</p>
+                    </div>
+                    <div class="p-10 bg-zinc-900 border border-zinc-800 rounded-2xl">
+                        <i data-lucide="shield-check" class="w-8 h-8 text-lime-400 mb-6"></i>
+                        <h3 class="text-2xl font-black italic uppercase text-white mb-4">Reliability First</h3>
+                        <p class="text-zinc-400 leading-relaxed">Before any tuning is carried out, vehicles are checked to ensure they are in good health.</p>
+                    </div>
+                    <div class="p-10 bg-zinc-900 border border-zinc-800 rounded-2xl">
+                        <i data-lucide="map-pin" class="w-8 h-8 text-lime-400 mb-6"></i>
+                        <h3 class="text-2xl font-black italic uppercase text-white mb-4">Local Service</h3>
+                        <p class="text-zinc-400 leading-relaxed">BF TUNING operates from a dedicated workshop in Lifford, Donegal, serving customers across the surrounding areas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT PAGE -->
+        <section id="contact" class="page pt-32 pb-24">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-20">
+                    <h2 class="text-4xl md:text-6xl font-black italic uppercase tracking-tighter text-white mb-6">Get in <span class="text-lime-400">Touch</span></h2>
+                    <p class="text-zinc-400 max-w-2xl mx-auto text-lg">Get in touch for ECU remapping, diagnostics, or performance tuning from our Lifford-based workshop.</p>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-16 mb-20">
+                    <div class="space-y-12">
+                        <div class="space-y-6">
+                            <div class="p-6 bg-zinc-900 border border-zinc-800 rounded-2xl flex items-center gap-6">
+                                <div class="w-12 h-12 bg-lime-400/10 rounded-xl flex items-center justify-center shrink-0">
+                                    <i data-lucide="phone" class="text-lime-400 w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-bold uppercase italic text-sm mb-1">Call / SMS</h4>
+                                    <a href="tel:00447517069632" class="text-zinc-400 hover:text-lime-400 transition-colors">0044 7517 069632</a>
+                                </div>
+                            </div>
+                            
+                            <div class="p-6 bg-zinc-900 border border-zinc-800 rounded-2xl flex items-center gap-6">
+                                <div class="w-12 h-12 bg-[#25D366]/10 rounded-xl flex items-center justify-center shrink-0">
+                                    <i data-lucide="send" class="text-[#25D366] w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-bold uppercase italic text-sm mb-1">WhatsApp</h4>
+                                    <a href="https://wa.me/447517069632" target="_blank" rel="noopener noreferrer" class="text-zinc-400 hover:text-[#25D366] transition-colors">Chat with us</a>
+                                </div>
+                            </div>
+
+                            <div class="p-6 bg-zinc-900 border border-zinc-800 rounded-2xl flex items-center gap-6">
+                                <div class="w-12 h-12 bg-lime-400/10 rounded-xl flex items-center justify-center shrink-0">
+                                    <i data-lucide="mail" class="text-lime-400 w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-bold uppercase italic text-sm mb-1">Email</h4>
+                                    <a href="mailto:bftuningx@gmail.com" class="text-zinc-400 hover:text-lime-400 transition-colors">BFTUNINGX@gmail.com</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-10 bg-zinc-900 border border-zinc-800 rounded-2xl">
+                            <div class="flex items-center gap-3 mb-8"><i data-lucide="clock" class="w-6 h-6 text-lime-400"></i><h3 class="text-2xl font-black italic uppercase text-white">Opening Hours</h3></div>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center py-3 border-b border-zinc-800"><span class="text-zinc-400 font-bold uppercase italic text-sm">Mon - Thur</span><span class="text-white font-black italic uppercase tracking-tighter">18:00 - 22:00</span></div>
+                                <div class="flex justify-between items-center py-3 border-b border-zinc-800"><span class="text-zinc-400 font-bold uppercase italic text-sm">Friday</span><span class="text-white font-black italic uppercase tracking-tighter">14:00 - 22:00</span></div>
+                                <div class="flex justify-between items-center py-3 border-b border-zinc-800"><span class="text-zinc-400 font-bold uppercase italic text-sm">Saturday</span><span class="text-white font-black italic uppercase tracking-tighter">14:00 - 21:00</span></div>
+                                <div class="flex justify-between items-center py-3"><span class="text-zinc-400 font-bold uppercase italic text-sm">Sunday</span><span class="text-white font-black italic uppercase tracking-tighter">Limited</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-10 bg-zinc-900 border border-zinc-800 rounded-3xl">
+                        <form class="space-y-6" onsubmit="event.preventDefault(); alert(&#39;Message sent! (Demo only)&#39;);">
+                            <div class="grid sm:grid-cols-2 gap-6">
+                                <div class="space-y-2"><label class="text-xs font-bold uppercase tracking-widest text-zinc-500">Full Name</label><input type="text" class="w-full bg-black border border-zinc-800 rounded px-4 py-3 text-white outline-none focus:border-lime-400" placeholder="John Doe"></div>
+                                <div class="space-y-2"><label class="text-xs font-bold uppercase tracking-widest text-zinc-500">Phone</label><input type="tel" class="w-full bg-black border border-zinc-800 rounded px-4 py-3 text-white outline-none focus:border-lime-400" placeholder="0044..."></div>
+                            </div>
+                            <div class="space-y-2"><label class="text-xs font-bold uppercase tracking-widest text-zinc-500">Vehicle</label><input type="text" class="w-full bg-black border border-zinc-800 rounded px-4 py-3 text-white outline-none focus:border-lime-400" placeholder="Make, Model, Year"></div>
+                            <div class="space-y-2"><label class="text-xs font-bold uppercase tracking-widest text-zinc-500">Message</label><textarea rows="4" class="w-full bg-black border border-zinc-800 rounded px-4 py-3 text-white outline-none focus:border-lime-400" placeholder="How can we help?"></textarea></div>
+                            <button type="submit" class="w-full py-5 bg-lime-500 hover:bg-lime-600 text-black font-black italic uppercase tracking-widest flex items-center justify-center gap-3 transition-all">Send Message <i data-lucide="send" class="w-5 h-5"></i></button>
+                        </form>
+                    </div>
+                </div>
+                <div class="h-[450px] w-full rounded-3xl overflow-hidden border border-zinc-800 relative z-0 neon-glow">
+                    <iframe 
+                        width="100%" 
+                        height="100%" 
+                        frameborder="0" 
+                        scrolling="no" 
+                        marginheight="0" 
+                        marginwidth="0" 
+                        src="https://maps.google.com/maps?q=Lifford,%20Donegal&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                        style="filter: grayscale(1) invert(1) contrast(1.2) opacity(0.8);"
+                    ></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- DISCLAIMER PAGE -->
+        <section id="disclaimer" class="page pt-32 pb-24">
+            <div class="max-w-4xl mx-auto px-6">
+                <div class="flex items-center gap-4 mb-12"><i data-lucide="shield-alert" class="w-12 h-12 text-lime-400"></i><h2 class="text-4xl md:text-6xl font-black italic uppercase tracking-tighter text-white">Disclaimer</h2></div>
+                <div class="space-y-12 text-zinc-400 leading-relaxed">
+                    <section><h3 class="text-2xl font-bold text-white uppercase italic mb-4">Performance & Reliability</h3><p>ECU remapping involves modifying the software that controls your engine. While BF TUNING takes every precaution to ensure that all tuning is performed within safe mechanical limits, increasing the power and torque of an engine can place additional stress on mechanical components.</p><p class="mt-4">By choosing to have your vehicle remapped, you acknowledge that any pre-existing mechanical issues may be exacerbated by the increase in performance. BF TUNING is not responsible for mechanical failures of components that were already worn or faulty prior to tuning.</p></section>
+                    <section><h3 class="text-2xl font-bold text-white uppercase italic mb-4">Warranty & Insurance</h3><p>Modifying your vehicle's ECU may void your manufacturer's warranty. It is the responsibility of the vehicle owner to check with their manufacturer or dealer regarding warranty implications.</p><p class="mt-4">You are also required by law to inform your insurance provider of any modifications made to your vehicle. Failure to do so may result in your insurance policy being invalidated.</p></section>
+                </div>
+            </div>
+        </section>
+
+        <!-- LEGAL PAGE -->
+        <section id="legal" class="page pt-32 pb-24">
+            <div class="max-w-4xl mx-auto px-6">
+                <div class="flex items-center gap-4 mb-12"><i data-lucide="scale" class="w-12 h-12 text-lime-400"></i><h2 class="text-4xl md:text-6xl font-black italic uppercase tracking-tighter text-white">Legal <span class="text-lime-400">Pages</span></h2></div>
+                <div class="space-y-12 text-zinc-400 leading-relaxed">
+                    <section><h3 class="text-2xl font-bold text-white uppercase italic mb-4">Privacy Policy</h3><p>At BF TUNING, we take your privacy seriously. We only collect the information necessary to provide our services, such as your name, contact details, and vehicle information. Your data is stored securely and is never shared with third parties for marketing purposes.</p></section>
+                    <section><h3 class="text-2xl font-bold text-white uppercase italic mb-4">Terms of Service</h3><p>By booking a service with BF TUNING, you agree to our terms and conditions. All work is performed at our Lifford-based workshop. A full health check is performed prior to any tuning. If the vehicle is found to be mechanically unsound, we reserve the right to refuse service.</p></section>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-zinc-800 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2 cursor-pointer" onclick="showPage(&#39;home&#39;)">
+                        <div class="flex flex-col -space-y-1">
+                            <div class="flex items-center font-black italic tracking-tighter text-xl leading-none">
+                                <span class="text-lime-400">BF</span>
+                                <span class="text-white ml-1">TUNING</span>
+                            </div>
+                            <div class="text-[7px] text-zinc-500 font-bold tracking-[0.3em] uppercase">
+                                Performance Remapping
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-zinc-400 text-sm leading-relaxed">Professional ECU remapping and performance tuning in Lifford. Unlock your engine's true potential safely and reliably.</p>
+                </div>
+                <div class="space-y-4">
+                    <h4 class="text-white font-bold uppercase tracking-widest text-sm">Contact</h4>
+                    <ul class="space-y-3 text-zinc-400 text-sm">
+                        <li class="flex items-center gap-3"><i data-lucide="phone" class="w-4 h-4 text-lime-400"></i>0044 7517 069632</li>
+                        <li class="flex items-center gap-3"><i data-lucide="mail" class="w-4 h-4 text-lime-400"></i>BFTUNINGX@gmail.com</li>
+                        <li class="flex items-center gap-3"><i data-lucide="map-pin" class="w-4 h-4 text-lime-400"></i>Lifford, Donegal</li>
+                    </ul>
+                </div>
+                <div class="space-y-4">
+                    <h4 class="text-white font-bold uppercase tracking-widest text-sm">Legal</h4>
+                    <ul class="space-y-2 text-zinc-400 text-sm">
+                        <li><button onclick="showPage(&#39;disclaimer&#39;)" class="hover:text-white transition-colors">Disclaimer</button></li>
+                        <li><button onclick="showPage(&#39;legal&#39;)" class="hover:text-white transition-colors">Privacy Policy</button></li>
+                    </ul>
+                </div>
+                <div class="space-y-4 text-right">
+                    <button onclick="showPage(&#39;contact&#39;)" class="bg-lime-500 text-black px-6 py-2 rounded font-bold uppercase italic text-sm">Contact Us</button>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-zinc-900 text-center">
+                <p class="text-zinc-600 text-xs uppercase tracking-widest">© 2024 BF TUNING. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            document.querySelectorAll('.nav-link').forEach(l => {
+                if(l.dataset.page === pageId) l.classList.add('active');
+                else l.classList.remove('active');
+            });
+            window.scrollTo(0, 0);
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        lucide.createIcons();
+    </script>
+</body>
+</html>
