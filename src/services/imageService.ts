@@ -7,7 +7,7 @@ export async function generateScreensaver() {
     contents: {
       parts: [
         {
-          text: "A professional, high-resolution 4K wallpaper for a laptop screensaver. The background is a deep, solid black. In the center, there is a bold, italicized, uppercase logo that says 'BF TUNING'. The 'BF' is in a vibrant lime green color, and 'TUNING' is in a clean, solid white. Below 'BF TUNING', in a smaller, clean, sans-serif font, it says 'PERFORMANCE REMAPPING' in a subtle grey color. The overall design is sleek, high-contrast, and modern, representing a high-end automotive performance tuning brand.",
+          text: "A professional, high-resolution 4K wallpaper for a laptop screensaver. The background is a deep, solid black. In the center, there is a bold, italicized, uppercase logo that says 'BF TUNING'. The 'BF' is in a vibrant neon green color (#2cff05), and 'TUNING' is in a clean, solid white. Below 'BF TUNING', in a smaller, clean, sans-serif font, it says 'PERFORMANCE REMAPPING' in a subtle grey color. The overall design is sleek, high-contrast, and modern, representing a high-end automotive performance tuning brand.",
         },
       ],
     },

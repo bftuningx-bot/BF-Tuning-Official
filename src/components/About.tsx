@@ -12,7 +12,7 @@ const About: React.FC = () => {
             animate={{ opacity: 1, x: 0 }}
           >
             <h2 className="text-4xl md:text-6xl font-black italic uppercase tracking-tighter text-white mb-8">
-              About <span className="text-lime-400">BF TUNING</span>
+              About <span className="text-brand">BF TUNING</span>
             </h2>
             <p className="text-xl text-zinc-400 leading-relaxed mb-6">
               BF TUNING is a workshop-based ECU remapping and performance tuning business located in Lifford, Donegal.
@@ -28,7 +28,7 @@ const About: React.FC = () => {
                 "Focus on quality & consistency"
               ].map((item, i) => (
                 <div key={i} className="flex items-center gap-3 text-white font-bold uppercase italic text-sm">
-                  <CheckCircle2 className="w-5 h-5 text-lime-400" />
+                  <CheckCircle2 className="w-5 h-5 text-brand" />
                   {item}
                 </div>
               ))}
@@ -41,7 +41,7 @@ const About: React.FC = () => {
           >
             <div className="bg-zinc-900/50 border border-zinc-800 rounded-3xl p-8 md:p-12 md:pb-24 backdrop-blur-sm">
               <h3 className="text-2xl font-black italic uppercase text-white mb-8 flex items-center gap-3">
-                <Wrench className="w-6 h-6 text-lime-400" />
+                <Wrench className="w-6 h-6 text-brand" />
                 Our Tuning Process
               </h3>
               
@@ -54,7 +54,7 @@ const About: React.FC = () => {
                   { step: "05", title: "Final Logging", desc: "Road testing and data logging to verify perfect performance." }
                 ].map((item, i) => (
                   <div key={i} className="flex gap-6 group">
-                    <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-zinc-800 border border-zinc-700 flex items-center justify-center text-lime-400 font-black italic group-hover:bg-lime-500 group-hover:text-black transition-colors">
+                    <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-zinc-800 border border-zinc-700 flex items-center justify-center text-brand font-black italic group-hover:bg-brand group-hover:text-black transition-colors">
                       {item.step}
                     </div>
                     <div>
@@ -66,7 +66,7 @@ const About: React.FC = () => {
               </div>
             </div>
 
-            <div className="absolute -bottom-6 -right-6 p-8 bg-lime-500 rounded-2xl shadow-2xl hidden md:block">
+            <div className="absolute -bottom-6 -right-6 p-8 bg-brand rounded-2xl shadow-2xl hidden md:block">
               <div className="text-4xl font-black italic uppercase text-black">Lifford</div>
               <div className="text-xs font-bold uppercase tracking-widest text-zinc-900">Based Workshop</div>
             </div>
@@ -79,17 +79,17 @@ const About: React.FC = () => {
             {
               title: "Our Approach",
               desc: "We believe performance tuning should be done properly — not rushed, and not pushed beyond safe limits.",
-              icon: <Wrench className="w-8 h-8 text-lime-400" />
+              icon: <Wrench className="w-8 h-8 text-brand" />
             },
             {
               title: "Reliability First",
               desc: "Before any tuning is carried out, vehicles are checked to ensure they are in good health.",
-              icon: <ShieldCheck className="w-8 h-8 text-lime-400" />
+              icon: <ShieldCheck className="w-8 h-8 text-brand" />
             },
             {
               title: "Local Service",
               desc: "BF TUNING operates from a dedicated workshop in Lifford, Donegal, serving customers across the surrounding areas.",
-              icon: <MapPin className="w-8 h-8 text-lime-400" />
+              icon: <MapPin className="w-8 h-8 text-brand" />
             }
           ].map((item, i) => (
             <div key={i} className="p-10 bg-zinc-900 border border-zinc-800 rounded-2xl">

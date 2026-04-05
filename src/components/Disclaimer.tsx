@@ -7,7 +7,7 @@ const Disclaimer: React.FC = () => {
     <div className="pt-32 pb-24 bg-zinc-950 min-h-screen">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-4 mb-12">
-          <ShieldAlert className="w-12 h-12 text-lime-400" />
+          <ShieldAlert className="w-12 h-12 text-brand" />
           <h2 className="text-4xl md:text-6xl font-black italic uppercase tracking-tighter text-white">
             Disclaimer
           </h2>

@@ -11,22 +11,22 @@ const AdvancedOptions: React.FC<AdvancedOptionsProps> = ({ setCurrentPage }) => 
     {
       category: "Performance Features",
       items: ["Launch Control", "Hardcut Limiter", "Pop & Bang / Crackle Maps", "Anti-Lag"],
-      icon: <Activity className="w-6 h-6 text-lime-400" />
+      icon: <Activity className="w-6 h-6 text-brand" />
     },
     {
       category: "Gearbox & Transmission",
       items: ["DSG Tuning", "ZF8 Tuning", "Torque Limit Removal", "Faster Shift Speeds"],
-      icon: <Settings className="w-6 h-6 text-lime-400" />
+      icon: <Settings className="w-6 h-6 text-brand" />
     },
     {
       category: "Emissions Modifications",
       items: ["DPF Solutions", "EGR Solutions", "AdBlue Solutions", "O2/Lambda Delete"],
-      icon: <Wind className="w-6 h-6 text-lime-400" />
+      icon: <Wind className="w-6 h-6 text-brand" />
     },
     {
       category: "Vehicle System Mods",
       items: ["Speed Limiter Removal", "Start/Stop Disable", "DTC Fault Code Delete", "Swirl Flap Delete"],
-      icon: <Wrench className="w-6 h-6 text-lime-400" />
+      icon: <Wrench className="w-6 h-6 text-brand" />
     }
   ];
 
@@ -39,7 +39,7 @@ const AdvancedOptions: React.FC<AdvancedOptionsProps> = ({ setCurrentPage }) => 
             animate={{ opacity: 1, y: 0 }}
             className="text-4xl md:text-6xl font-black italic uppercase tracking-tighter text-white mb-6"
           >
-            Advanced <span className="text-lime-400">Options</span>
+            Advanced <span className="text-brand">Options</span>
           </motion.h2>
           <p className="text-zinc-400 max-w-2xl mx-auto text-lg">
             Specialised ECU software options to further customise your vehicle's performance and functionality.
@@ -63,7 +63,7 @@ const AdvancedOptions: React.FC<AdvancedOptionsProps> = ({ setCurrentPage }) => 
               <ul className="space-y-4">
                 {option.items.map((item, j) => (
                   <li key={j} className="text-zinc-400 text-sm flex items-center gap-2">
-                    <div className="w-1.5 h-1.5 bg-lime-500 rounded-full" />
+                    <div className="w-1.5 h-1.5 bg-brand rounded-full" />
                     {item}
                   </li>
                 ))}
@@ -72,7 +72,7 @@ const AdvancedOptions: React.FC<AdvancedOptionsProps> = ({ setCurrentPage }) => 
           ))}
         </div>
 
-        <div className="mt-20 p-12 bg-lime-500 rounded-3xl text-center">
+        <div className="mt-20 p-12 bg-brand rounded-3xl text-center">
           <h3 className="text-3xl font-black italic uppercase text-black mb-4">Specialised ECU Tuning</h3>
           <p className="text-zinc-900 max-w-2xl mx-auto mb-8 font-medium">
             Looking for something specific? We offer custom solutions for unique requirements. 
@@ -80,7 +80,7 @@ const AdvancedOptions: React.FC<AdvancedOptionsProps> = ({ setCurrentPage }) => 
           </p>
           <button 
             onClick={() => setCurrentPage('contact')}
-            className="px-8 py-4 bg-black text-lime-400 font-black italic uppercase tracking-widest hover:bg-zinc-900 transition-all rounded"
+            className="px-8 py-4 bg-black text-brand font-black italic uppercase tracking-widest hover:bg-zinc-900 transition-all rounded"
           >
             Enquire Now
           </button>

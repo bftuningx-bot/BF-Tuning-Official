@@ -9,7 +9,7 @@ const BenskyWidget: React.FC = () => {
       containerRef.current.innerHTML = '';
       
       const script = document.createElement('script');
-      script.src = "https://portal.bensky.co.uk/w.php?id=1825&js=1&color=a6ff00&buttontext=050505&differencecolor=7ff91a";
+      script.src = "https://portal.bensky.co.uk/w.php?id=1825&js=1&color=2cff05&buttontext=050505&differencecolor=26e604";
       script.async = true;
       containerRef.current.appendChild(script);
     }
@@ -20,7 +20,7 @@ const BenskyWidget: React.FC = () => {
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-12">
           <h3 className="text-2xl md:text-4xl font-black italic uppercase tracking-tighter text-white mb-4">
-            Vehicle <span className="text-lime-400">Stats</span> & Calculator
+            Vehicle <span className="text-brand">Stats</span> & Calculator
           </h3>
           <p className="text-zinc-400">
             Check the potential gains for your specific vehicle using our professional remapping database.

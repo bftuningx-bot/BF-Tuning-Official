@@ -13,7 +13,7 @@ const Contact: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             className="text-4xl md:text-6xl font-black italic uppercase tracking-tighter text-white mb-6"
           >
-            Get in <span className="text-lime-400">Touch</span>
+            Get in <span className="text-brand">Touch</span>
           </motion.h2>
           <p className="text-zinc-400 max-w-2xl mx-auto text-lg">
             Get in touch for ECU remapping, diagnostics, or performance tuning from our Lifford-based workshop.
@@ -25,12 +25,12 @@ const Contact: React.FC = () => {
           <div className="space-y-12">
             <div className="space-y-6">
               <div className="p-6 bg-zinc-900 border border-zinc-800 rounded-2xl flex items-center gap-6">
-                <div className="w-12 h-12 bg-lime-400/10 rounded-xl flex items-center justify-center shrink-0">
-                  <Phone className="w-6 h-6 text-lime-400" />
+                <div className="w-12 h-12 bg-brand/10 rounded-xl flex items-center justify-center shrink-0">
+                  <Phone className="w-6 h-6 text-brand" />
                 </div>
                 <div>
                   <h4 className="text-white font-bold uppercase italic text-sm mb-1">Call / SMS</h4>
-                  <a href="tel:00447517069632" className="text-zinc-400 hover:text-lime-400 transition-colors">0044 7517 069632</a>
+                  <a href="tel:00447517069632" className="text-zinc-400 hover:text-brand transition-colors">0044 7517 069632</a>
                 </div>
               </div>
               
@@ -45,19 +45,19 @@ const Contact: React.FC = () => {
               </div>
 
               <div className="p-6 bg-zinc-900 border border-zinc-800 rounded-2xl flex items-center gap-6">
-                <div className="w-12 h-12 bg-lime-400/10 rounded-xl flex items-center justify-center shrink-0">
-                  <Mail className="w-6 h-6 text-lime-400" />
+                <div className="w-12 h-12 bg-brand/10 rounded-xl flex items-center justify-center shrink-0">
+                  <Mail className="w-6 h-6 text-brand" />
                 </div>
                 <div>
                   <h4 className="text-white font-bold uppercase italic text-sm mb-1">Email</h4>
-                  <a href="mailto:bftuningx@gmail.com" className="text-zinc-400 hover:text-lime-400 transition-colors">bftuningx@gmail.com</a>
+                  <a href="mailto:bftuningx@gmail.com" className="text-zinc-400 hover:text-brand transition-colors">bftuningx@gmail.com</a>
                 </div>
               </div>
             </div>
 
             <div className="p-10 bg-zinc-900 border border-zinc-800 rounded-2xl">
               <div className="flex items-center gap-3 mb-8">
-                <Clock className="w-6 h-6 text-lime-400" />
+                <Clock className="w-6 h-6 text-brand" />
                 <h3 className="text-2xl font-black italic uppercase text-white">Opening Hours</h3>
               </div>
               <div className="space-y-4">
@@ -75,13 +75,13 @@ const Contact: React.FC = () => {
               </div>
             </div>
 
-            <div className="p-8 bg-lime-500/10 border border-lime-500/20 rounded-2xl flex items-center gap-6">
-              <div className="w-16 h-16 bg-lime-500 rounded-full flex items-center justify-center flex-shrink-0">
+            <div className="p-8 bg-brand/10 border border-brand/20 rounded-2xl flex items-center gap-6">
+              <div className="w-16 h-16 bg-brand rounded-full flex items-center justify-center flex-shrink-0">
                 <MapPin className="w-8 h-8 text-black" />
               </div>
               <div>
                 <h4 className="text-white font-black italic uppercase tracking-tighter text-xl mb-1">Our Workshop</h4>
-                <p className="text-lime-200">Lifford, Donegal. Serving the surrounding areas.</p>
+                <p className="text-brand/80">Lifford, Donegal. Serving the surrounding areas.</p>
               </div>
             </div>
           </div>
@@ -94,7 +94,7 @@ const Contact: React.FC = () => {
                   <label className="text-xs font-bold uppercase tracking-widest text-zinc-500">Full Name</label>
                   <input 
                     type="text" 
-                    className="w-full bg-black border border-zinc-800 rounded px-4 py-3 text-white focus:border-lime-400 outline-none transition-colors"
+                    className="w-full bg-black border border-zinc-800 rounded px-4 py-3 text-white focus:border-brand outline-none transition-colors"
                     placeholder="John Doe"
                   />
                 </div>
@@ -102,7 +102,7 @@ const Contact: React.FC = () => {
                   <label className="text-xs font-bold uppercase tracking-widest text-zinc-500">Phone Number</label>
                   <input 
                     type="tel" 
-                    className="w-full bg-black border border-zinc-800 rounded px-4 py-3 text-white focus:border-lime-400 outline-none transition-colors"
+                    className="w-full bg-black border border-zinc-800 rounded px-4 py-3 text-white focus:border-brand outline-none transition-colors"
                     placeholder="0044..."
                   />
                 </div>
@@ -111,13 +111,13 @@ const Contact: React.FC = () => {
                 <label className="text-xs font-bold uppercase tracking-widest text-zinc-500">Vehicle Details</label>
                 <input 
                   type="text" 
-                  className="w-full bg-black border border-zinc-800 rounded px-4 py-3 text-white focus:border-lime-400 outline-none transition-colors"
+                  className="w-full bg-black border border-zinc-800 rounded px-4 py-3 text-white focus:border-brand outline-none transition-colors"
                   placeholder="Make, Model, Year, Engine"
                 />
               </div>
               <div className="space-y-2">
                 <label className="text-xs font-bold uppercase tracking-widest text-zinc-500">Service Required</label>
-                <select className="w-full bg-black border border-zinc-800 rounded px-4 py-3 text-white focus:border-lime-400 outline-none transition-colors appearance-none">
+                <select className="w-full bg-black border border-zinc-800 rounded px-4 py-3 text-white focus:border-brand outline-none transition-colors appearance-none">
                   <option>Stage 1 Remap</option>
                   <option>Stage 2 Tuning</option>
                   <option>DSG Tuning</option>
@@ -130,11 +130,11 @@ const Contact: React.FC = () => {
                 <label className="text-xs font-bold uppercase tracking-widest text-zinc-500">Message</label>
                 <textarea 
                   rows={4}
-                  className="w-full bg-black border border-zinc-800 rounded px-4 py-3 text-white focus:border-lime-400 outline-none transition-colors"
+                  className="w-full bg-black border border-zinc-800 rounded px-4 py-3 text-white focus:border-brand outline-none transition-colors"
                   placeholder="How can we help?"
                 />
               </div>
-              <button className="w-full py-5 bg-lime-500 hover:bg-lime-600 text-black font-black italic uppercase tracking-widest flex items-center justify-center gap-3 transition-all">
+              <button className="w-full py-5 bg-brand hover:bg-brand-hover text-black font-black italic uppercase tracking-widest flex items-center justify-center gap-3 transition-all">
                 Send Message <Send className="w-5 h-5" />
               </button>
             </form>

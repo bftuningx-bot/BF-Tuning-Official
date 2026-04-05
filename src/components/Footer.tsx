@@ -9,7 +9,7 @@ const Logo: React.FC<{ className?: string }> = ({ className }) => {
   return (
     <div className={`flex flex-col -space-y-1 ${className}`}>
       <div className="flex items-center font-black italic tracking-tighter text-2xl leading-none">
-        <span className="text-lime-400">BF</span>
+        <span className="text-brand">BF</span>
         <span className="text-white ml-1">TUNING</span>
       </div>
       <div className="text-[7px] text-zinc-500 font-bold tracking-[0.3em] uppercase">
@@ -40,7 +40,7 @@ const Footer: React.FC<FooterProps> = ({ setCurrentPage }) => {
             <h4 className="text-white font-bold uppercase tracking-widest text-sm">Contact</h4>
             <ul className="space-y-3 text-zinc-400 text-sm">
               <li className="flex items-center gap-3">
-                <Phone className="w-4 h-4 text-lime-400" />
+                <Phone className="w-4 h-4 text-brand" />
                 <a href="tel:00447517069632" className="hover:text-white transition-colors">0044 7517 069632</a>
               </li>
               <li className="flex items-center gap-3">
@@ -52,11 +52,11 @@ const Footer: React.FC<FooterProps> = ({ setCurrentPage }) => {
                 <a href="https://wa.me/447517069632" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">WhatsApp Chat</a>
               </li>
               <li className="flex items-center gap-3">
-                <Mail className="w-4 h-4 text-lime-400" />
+                <Mail className="w-4 h-4 text-brand" />
                 <a href="mailto:bftuningx@gmail.com" className="hover:text-white transition-colors">bftuningx@gmail.com</a>
               </li>
               <li className="flex items-center gap-3">
-                <MapPin className="w-4 h-4 text-lime-400" />
+                <MapPin className="w-4 h-4 text-brand" />
                 <span>Lifford, Donegal</span>
               </li>
             </ul>

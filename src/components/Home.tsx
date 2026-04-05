@@ -29,12 +29,12 @@ const Home: React.FC<HomeProps> = ({ setCurrentPage }) => {
             transition={{ duration: 0.8 }}
             className="max-w-3xl"
           >
-            <span className="inline-block px-4 py-1 mb-6 text-xs font-black tracking-[0.3em] uppercase bg-lime-500 text-black italic">
+            <span className="inline-block px-4 py-1 mb-6 text-xs font-black tracking-[0.3em] uppercase bg-brand text-black italic">
               ECU Remapping in Donegal
             </span>
             <h1 className="text-5xl sm:text-7xl md:text-8xl font-black tracking-tighter italic uppercase leading-[0.85] text-white mb-8">
               Enhance Your <br />
-              <span className="text-lime-400">Performance</span>
+              <span className="text-brand">Performance</span>
             </h1>
             <p className="text-xl text-zinc-300 mb-10 leading-relaxed max-w-xl">
               BF TUNING provides professional ECU remapping, specialising in Stage 1, Stage 2, Eco remapping, DSG tuning, and vehicle diagnostics.
@@ -42,7 +42,7 @@ const Home: React.FC<HomeProps> = ({ setCurrentPage }) => {
             <div className="flex flex-col sm:flex-row gap-4">
               <button 
                 onClick={() => setCurrentPage('contact')}
-                className="px-10 py-5 bg-lime-500 hover:bg-lime-600 text-black font-black italic uppercase tracking-widest flex items-center justify-center gap-2 transition-all group"
+                className="px-10 py-5 bg-brand hover:bg-brand-hover text-black font-black italic uppercase tracking-widest flex items-center justify-center gap-2 transition-all group"
               >
                 Get Started <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </button>
@@ -78,17 +78,17 @@ const Home: React.FC<HomeProps> = ({ setCurrentPage }) => {
               {
                 title: "Increased Power",
                 desc: "Unlock hidden BHP and torque for a more responsive driving experience.",
-                icon: <Zap className="w-8 h-8 text-lime-400" />
+                icon: <Zap className="w-8 h-8 text-brand" />
               },
               {
                 title: "Better Efficiency",
                 desc: "Optimized fuel maps can lead to improved MPG on diesel engines.",
-                icon: <Gauge className="w-8 h-8 text-lime-400" />
+                icon: <Gauge className="w-8 h-8 text-brand" />
               },
               {
                 title: "Safe & Reliable",
                 desc: "We tune within safe mechanical limits to ensure long-term engine health.",
-                icon: <ShieldCheck className="w-8 h-8 text-lime-400" />
+                icon: <ShieldCheck className="w-8 h-8 text-brand" />
               }
             ].map((feature, i) => (
               <motion.div 
@@ -97,7 +97,7 @@ const Home: React.FC<HomeProps> = ({ setCurrentPage }) => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.2 }}
-                className="p-8 bg-zinc-900/50 border border-zinc-800 rounded-xl hover:border-lime-400/50 transition-all"
+                className="p-8 bg-zinc-900/50 border border-zinc-800 rounded-xl hover:border-brand/50 transition-all"
               >
                 <div className="mb-6">{feature.icon}</div>
                 <h3 className="text-xl font-black italic uppercase text-white mb-4">{feature.title}</h3>

@@ -11,7 +11,7 @@ const Logo: React.FC<{ className?: string }> = ({ className }) => {
   return (
     <div className={`flex flex-col -space-y-1.5 ${className}`}>
       <div className="flex items-center font-black italic tracking-tighter text-3xl md:text-4xl leading-none">
-        <span className="text-lime-400">BF</span>
+        <span className="text-brand">BF</span>
         <span className="text-white ml-1">TUNING</span>
       </div>
       <div className="text-[8px] md:text-[10px] text-zinc-500 font-bold tracking-[0.35em] uppercase pl-1">
@@ -49,8 +49,8 @@ const Navbar: React.FC<NavbarProps> = ({ currentPage, setCurrentPage }) => {
               <button
                 key={link.id}
                 onClick={() => setCurrentPage(link.id)}
-                className={`transition-colors hover:text-lime-400 ${
-                  currentPage === link.id ? 'text-lime-400' : 'text-zinc-300'
+                className={`transition-colors hover:text-brand ${
+                  currentPage === link.id ? 'text-brand' : 'text-zinc-300'
                 }`}
               >
                 {link.name}
@@ -58,7 +58,7 @@ const Navbar: React.FC<NavbarProps> = ({ currentPage, setCurrentPage }) => {
             ))}
             <button 
               onClick={() => setCurrentPage('contact')}
-              className="px-6 py-2 bg-lime-500 hover:bg-lime-600 text-black rounded transition-all"
+              className="px-6 py-2 bg-brand hover:bg-brand-hover text-black rounded transition-all"
             >
               Book Now
             </button>
@@ -92,7 +92,7 @@ const Navbar: React.FC<NavbarProps> = ({ currentPage, setCurrentPage }) => {
                     setIsOpen(false);
                   }}
                   className={`block w-full text-left py-2 text-lg font-bold uppercase italic ${
-                    currentPage === link.id ? 'text-lime-400' : 'text-zinc-300'
+                    currentPage === link.id ? 'text-brand' : 'text-zinc-300'
                   }`}
                 >
                   {link.name}

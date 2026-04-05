@@ -6,8 +6,8 @@
   --font-display: "Outfit", sans-serif;
   
   /* BF Tuning Brand Colors */
-  --color-brand: #a3e635; /* Neon Green (lime-400) */
-  --color-brand-hover: #84cc16;
+  --color-brand: #2cff05; /* Vibrant Neon Green */
+  --color-brand-hover: #26e604;
 }
 
 @layer base {
